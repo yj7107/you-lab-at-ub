@@ -179,6 +179,23 @@ details.alumni summary{font-weight:700;cursor:pointer;padding:12px 0;min-height:
 .fund-item .fmeta{font-family:"IBM Plex Mono",monospace;font-size:12px;color:var(--ub);font-weight:600}
 .fund-item b{display:block;margin:3px 0 2px;font-size:15px;line-height:1.4}
 .fund-item p{margin:0;font-size:13px;color:var(--muted)}
+.funders{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.funder{font:inherit;color:inherit;cursor:pointer;background:var(--surface2);border:1px solid var(--line);border-radius:12px;padding:16px 12px 14px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:4px;min-width:0;transition:background .15s,border-color .15s}
+.funder:hover{background:var(--chip)}
+.funder:focus-visible{outline:2px solid var(--ub);outline-offset:2px}
+.funder[aria-expanded="true"]{border-color:var(--ub);background:var(--surface);box-shadow:inset 0 -3px 0 var(--ub)}
+.funder .mark{font-family:"IBM Plex Serif",Georgia,serif;font-weight:700;font-size:26px;line-height:1;color:var(--ub-dark);letter-spacing:.01em}
+.funder .fname{font-size:11.5px;line-height:1.35;color:var(--ink2)}
+.funder .fcount{font-family:"IBM Plex Mono",monospace;font-size:11px;color:var(--muted)}
+.funder-panel{margin-top:12px;border:1px solid var(--line);border-radius:12px;padding:4px 16px}
+.funder-panel ul{list-style:none;margin:0;padding:0}
+.funder-panel li{padding:10px 0;border-top:1px solid var(--line);font-size:14px;line-height:1.4}
+.funder-panel li:first-child{border-top:none}
+.funder-panel .fmeta{display:block;font-family:"IBM Plex Mono",monospace;font-size:11.5px;color:var(--ub);font-weight:600;margin-bottom:2px}
+@media(prefers-reduced-motion:reduce){.funder{transition:none}}
+.funders-minor{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.funders-minor span{font-family:"IBM Plex Mono",monospace;font-size:11.5px;background:var(--chip);color:var(--ink2);border-radius:999px;padding:4px 10px}
+.funders-hint{font-size:12.5px;color:var(--muted);margin:-6px 0 14px}
 .status-dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#16a34a;margin-right:6px}
 /* CONTACT */
 .contact-band{background:var(--hero-bg);color:var(--hero-ink);border-radius:20px;padding:36px;display:grid;grid-template-columns:1.2fr .8fr;gap:28px}
@@ -434,15 +451,27 @@ footer .wrap{display:flex;gap:16px;flex-wrap:wrap;justify-content:space-between}
             <div class="fund-item"><div class="fmeta">NIH / NIGMS · R01GM113940 (Years 8–12) · 08/01/2023 – 07/31/2027 · You (PI)</div><b>Site-specific drug delivery with light-responsive conjugates for photo-biomodulation</b></div>
           </div>
           <div class="card">
-            <h3>Past funding — selected</h3>
-            <div class="fund-item"><div class="fmeta">NIH / NIGMS · R01GM125952 · 2018–2022 · You (co-I, PI: Hanigan)</div><b>Mechanistic studies of GGT inhibition: modulating serum cysteine</b></div>
-            <div class="fund-item"><div class="fmeta">NIH / NIGMS · R01GM113940 · 2015–2020 · You (PI)</div><b>NIR-activatable prodrugs for peritoneally metastasized ovarian cancers</b></div>
-            <div class="fund-item"><div class="fmeta">DoD / PRCRP · W81XWH-17-1-0226 · 2017–2019 · You (PI)</div><b>Visible light-controlled combination strategy for NMIBC</b></div>
-            <div class="fund-item"><div class="fmeta">DoD / CDMRP · W81XWH-14-1-0392 · 2014–2017 · You (PI)</div><b>Synergistic PDT + chemotherapy for breast cancer</b></div>
-            <div class="fund-item"><div class="fmeta">ACS · RSG-13-102-01-CCE · 2013–2016 · You (PI)</div><b>Fluorescence cystoscopy–PDT for early bladder cancers</b></div>
-            <div class="fund-item"><div class="fmeta">DoD / CDMRP · W81XWH-09-1-0071 · 2009–2012 · You (PI)</div><b>Targeted delivery and remote-controlled release of chemotherapeutic agents</b></div>
-            <div class="fund-item"><div class="fmeta">DoD / CDMRP BCRP — Postdoctoral Award · W81XWH-04-1-0500 · 2004–2007 · You (PI, Mentors: M. Detty &amp; R. Hilf)</div><b>Structure Optimization of 21,23-Core-Modified Porphyrins Absorbing Long-Wavelength Light as Potential Photosensitizers Against Breast Cancer Cells</b></div>
-            <p style="font-size:13px;color:var(--muted);margin:12px 0 0">Full history also includes PHF Bridge Grant, NIH/NCI SBIR subcontract, OCAST Health Research Program, and OUCI seed grant.</p>
+            <h3>Past funding</h3>
+            <p class="funders-hint">Select a funder to see the awards.</p>
+            <div class="funders">
+              <button type="button" class="funder" aria-expanded="false" aria-controls="fp-nih"><span class="mark">NIH</span><span class="fname">National Institutes of Health · NIGMS</span><span class="fcount">2 awards · 2015–2022</span></button>
+              <button type="button" class="funder" aria-expanded="false" aria-controls="fp-dod"><span class="mark">DoD</span><span class="fname">CDMRP · BCRP &amp; PRCRP</span><span class="fcount">4 awards · 2004–2019</span></button>
+              <button type="button" class="funder" aria-expanded="false" aria-controls="fp-acs"><span class="mark">ACS</span><span class="fname">American Cancer Society</span><span class="fcount">1 award · 2013–2016</span></button>
+            </div>
+            <div class="funder-panel" id="fp-nih" hidden><ul>
+              <li><span class="fmeta">R01GM125952 · 2018–2022 · co-I (PI: Hanigan)</span>Mechanistic studies of GGT inhibition: modulating serum cysteine</li>
+              <li><span class="fmeta">R01GM113940 · 2015–2020 · PI</span>NIR-activatable prodrugs for peritoneally metastasized ovarian cancers</li>
+            </ul></div>
+            <div class="funder-panel" id="fp-dod" hidden><ul>
+              <li><span class="fmeta">PRCRP · W81XWH-17-1-0226 · 2017–2019 · PI</span>Visible light-controlled combination strategy for NMIBC</li>
+              <li><span class="fmeta">CDMRP · W81XWH-14-1-0392 · 2014–2017 · PI</span>Synergistic PDT + chemotherapy for breast cancer</li>
+              <li><span class="fmeta">CDMRP · W81XWH-09-1-0071 · 2009–2012 · PI</span>Targeted delivery and remote-controlled release of chemotherapeutic agents</li>
+              <li><span class="fmeta">BCRP Postdoctoral Award · W81XWH-04-1-0500 · 2004–2007 · PI (Mentors: M. Detty &amp; R. Hilf)</span>Structure Optimization of 21,23-Core-Modified Porphyrins Absorbing Long-Wavelength Light as Potential Photosensitizers Against Breast Cancer Cells</li>
+            </ul></div>
+            <div class="funder-panel" id="fp-acs" hidden><ul>
+              <li><span class="fmeta">RSG-13-102-01-CCE · 2013–2016 · PI</span>Fluorescence cystoscopy–PDT for early bladder cancers</li>
+            </ul></div>
+            <div class="funders-minor" aria-label="Additional funders"><span>PHF Bridge Grant</span><span>NIH/NCI SBIR subcontract</span><span>OCAST Health Research Program</span><span>OUCI seed grant</span></div>
           </div>
         </div>
       </div>
@@ -731,6 +760,15 @@ window.addEventListener('scroll',function(){
   secs.forEach(function(id){ var el=document.getElementById(id); if(el&&el.getBoundingClientRect().top<140)cur=id; });
   navAs.forEach(function(a){ a.classList.toggle('active', a.getAttribute('href')==='#'+cur); });
 },{passive:true});
+</script>
+<script>
+document.querySelectorAll('.funder').forEach(function(btn){
+  btn.addEventListener('click',function(){
+    var open=btn.getAttribute('aria-expanded')==='true';
+    document.querySelectorAll('.funder').forEach(function(o){o.setAttribute('aria-expanded','false');document.getElementById(o.getAttribute('aria-controls')).hidden=true;});
+    if(!open){btn.setAttribute('aria-expanded','true');document.getElementById(btn.getAttribute('aria-controls')).hidden=false;}
+  });
+});
 </script>
 </body>
 </html>
